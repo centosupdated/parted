@@ -4,7 +4,7 @@
 Summary: The GNU disk partition manipulation program
 Name:    parted
 Version: 3.1
-Release: 14%{?dist}
+Release: 17%{?dist}
 License: GPLv3+
 Group:   Applications/System
 URL:     http://www.gnu.org/software/parted
@@ -34,6 +34,13 @@ Patch17: parted-3.1-tests-rewrite-t6001-to-use-dev-mapper.patch
 Patch18: parted-3.1-libparted-Recognize-btrfs-filesystem.patch
 Patch19: parted-3.1-tests-Add-btrfs-and-xfs-to-the-fs-probe-test.patch
 Patch20: parted-3.1-libparted-Flush-parent-device-on-open-962611.patch
+
+# NOTE: Started numbering patches to their order is obvious
+Patch21: 0021-tests-Remove-rmmod-loop-from-t8001-1040504.patch
+Patch22: 0022-tests-Increase-size-of-container-filesystem-in-t4100.patch
+Patch23: 0023-tests-Disable-t4100-dvh-test-for-now-1036093.patch
+Patch24: 0024-libparted-make-sure-not-to-treat-percentages-as-exac.patch
+Patch25: 0025-tests-Use-mkfs.xfs-to-create-files-1036152.patch
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: e2fsprogs-devel
@@ -169,6 +176,24 @@ fi
 
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.1-17
+- Mass rebuild 2014-01-24
+
+* Wed Jan 22 2014 Brian C. Lane <bcl@redhat.com> 3.1-16
+- tests: Remove rmmod loop from t8001
+  Resolves: rhbz#1040504
+- tests: Increase size of container filesystem in t4100
+  Resolves: rhbz#1036149
+- tests: Disable t4100 dvh test for now
+  Resolves: rhbz#1036093
+- libparted: Make sure not to treat percentages as exact
+  Resolves: rhbz#1045957
+- tests: Use mkfs.xfs to create files
+  Resolves: rhbz#1036152
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 3.1-15
+- Mass rebuild 2013-12-27
+
 * Wed Sep 04 2013 Brian C. Lane <bcl@redhat.com> 3.1-14
 - libparted: Flush parent device on open (#962611)
 
