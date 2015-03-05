@@ -4,7 +4,7 @@
 Summary: The GNU disk partition manipulation program
 Name:    parted
 Version: 3.1
-Release: 17%{?dist}
+Release: 20%{?dist}
 License: GPLv3+
 Group:   Applications/System
 URL:     http://www.gnu.org/software/parted
@@ -41,6 +41,10 @@ Patch22: 0022-tests-Increase-size-of-container-filesystem-in-t4100.patch
 Patch23: 0023-tests-Disable-t4100-dvh-test-for-now-1036093.patch
 Patch24: 0024-libparted-make-sure-not-to-treat-percentages-as-exac.patch
 Patch25: 0025-tests-Use-mkfs.xfs-to-create-files-1036152.patch
+Patch26: 0026-Update-manpage-NAME-so-whatis-will-work-948424.patch
+Patch27: 0027-GPT-add-support-for-PReP-GUID-1108196.patch
+Patch28: 0028-libparted-reread-part-table-with-0-partitions-113846.patch
+Patch29: 0029-tests-Change-minimum-size-to-256MiB.patch
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: e2fsprogs-devel
@@ -176,6 +180,20 @@ fi
 
 
 %changelog
+* Tue Nov 25 2014 Brian C. Lane <bcl@redhat.com> 3.1-20
+- t1700-fs test: Change minimum size to 256MiB
+  Resolves: rhbz#1167785
+
+* Wed Sep 24 2014 Brian C. Lane <bcl@redhat.com> 3.1-19
+- Remove dm device when last partition is removed
+  Resolves: rhbz#1138465
+
+* Tue Aug 12 2014 Brian C. Lane <bcl@redhat.com> 3.1-18
+- Fix manpage NAME so whatis works with parted
+  Resolves: rhbz#948424
+- GPT add support for PReP GUID
+  Resolves: rhbz#1108196
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.1-17
 - Mass rebuild 2014-01-24
 
