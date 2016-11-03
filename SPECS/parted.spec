@@ -4,7 +4,7 @@
 Summary: The GNU disk partition manipulation program
 Name:    parted
 Version: 3.1
-Release: 23%{?dist}
+Release: 28%{?dist}
 License: GPLv3+
 Group:   Applications/System
 URL:     http://www.gnu.org/software/parted
@@ -50,6 +50,14 @@ Patch31: 0031-tests-Add-a-test-for-device-mapper-partition-sizes-1.patch
 Patch32: 0032-libparted-device-mapper-uses-512b-sectors-1188431.patch
 Patch33: 0033-libparted-Use-read-only-when-probing-devices-on-linu.patch
 Patch34: 0034-tests-Use-wait_for_dev_to_-functions.patch
+Patch35: 0035-tests-Add-udevadm-settle-to-wait_for_-loop-1260664.patch
+Patch36: 0036-tests-Add-wait-to-t9042-1257415.patch
+Patch37: 0037-tests-Fix-t1700-failing-on-a-host-with-a-4k-xfs-file.patch
+Patch38: 0038-libparted-Remove-fdasd-geometry-code-from-alloc_meta.patch
+Patch39: 0039-docs-Add-list-of-filesystems-for-fs-type-1311596.patch
+Patch40: 0040-partprobe-Open-the-device-once-for-probing-1339705.patch
+Patch41: 0041-tests-Stop-timing-t9040-1172675.patch
+Patch42: 0042-tests-Set-optimal-blocks-to-64-for-scsi_debug-device.patch
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: e2fsprogs-devel
@@ -185,6 +193,32 @@ fi
 
 
 %changelog
+* Fri Aug 26 2016 Brian C. Lane <bcl@redhat.com> - 3.1-28
+- tests: Set optimal blocks to 64 for scsi_debug devices
+  Resolves: rhbz#1359682
+
+* Mon Jul 18 2016 Brian C. Lane <bcl@redhat.com> - 3.1-27
+- tests: Stop timing t9040
+  Resolves: rhbz#1172675
+
+* Thu May 26 2016 Brian C. Lane <bcl@redhat.com> - 3.1-26
+- partprobe: Open the device once for probing
+  Resolves: rhbz#1339705
+
+* Tue Apr 12 2016 Brian C. Lane <bcl@redhat.com> 3.1-25
+- docs: Add list of filesystems for fs-type
+  Resolves: rhbz#1311596
+- libparted: Remove fdasd geometry code from alloc_metadata
+  Resolves: rhbz#1244833
+
+* Tue Mar 01 2016 Brian C. Lane <bcl@redhat.com> 3.1-24
+- tests: Add udevadm settle to wait_for_ loop
+  Related: rhbz#1260664
+- tests: Add-wait-to-t9042
+  Resolves: rhbz#1257415
+- tests: Fix t1700 failing on a host with a 4k xfs file
+  Related: rhbz#1260664
+
 * Wed Aug 05 2015 Brian C. Lane <bcl@redhat.com> 3.1-23
 - libparted: Use read only when probing devices on linux
   Resolves: rhbz#1245144
