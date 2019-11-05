@@ -4,7 +4,7 @@
 Summary: The GNU disk partition manipulation program
 Name:    parted
 Version: 3.2
-Release: 36%{?dist}
+Release: 38%{?dist}
 License: GPLv3+
 Group:   Applications/System
 URL:     http://www.gnu.org/software/parted
@@ -109,6 +109,8 @@ Patch0086: 0086-parted.c-Make-sure-dev_name-is-freed.patch
 # Fix a test bug using newer mdraid metadata formats
 Patch0087: 0087-t6100-mdraid-partitions-Use-v0.90-metadata-for-the-t.patch
 Patch0088: 0088-linux.c-Use-sys-sysmacros.h-for-major-minor.patch
+Patch0089: 0089-t6000-dm-Stop-using-private-lvm-root.patch
+Patch0090: 0090-libparted-s390-Re-enabled-virtio-attached-DASD-heuri.patch
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: gcc
@@ -245,6 +247,16 @@ fi
 
 
 %changelog
+* Thu Sep 26 2019 Brian C. Lane <bcl@redhat.com> - 3.2-38
+- libparted: Re-enabled virtio-attached DASD heuristics on s390
+  Resolves: rhbz#1750663
+
+* Fri Jan 11 2019 Brian C. Lane <bcl@redhat.com> - 3.2-37
+- Add CI tests
+  Resolves: rhbz#1653912
+- t6000-dm: Stop using private lvm root
+  Related: rhbz#1653912
+
 * Tue Aug 14 2018 Brian C. Lane <bcl@redhat.com> - 3.2-36
 - Fix strncpy fix, always add NULL terminator
   Resolves: rhbz#1615635
