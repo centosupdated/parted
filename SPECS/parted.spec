@@ -4,7 +4,7 @@
 Summary: The GNU disk partition manipulation program
 Name:    parted
 Version: 3.1
-Release: 31%{?dist}
+Release: 32%{?dist}
 License: GPLv3+
 Group:   Applications/System
 URL:     http://www.gnu.org/software/parted
@@ -71,6 +71,7 @@ Patch52: 0052-dasd-enhance-device-probing.patch
 Patch53: 0053-parted-fix-build-error-on-s390.patch
 Patch54: 0054-fdasd.c-Safeguard-against-geometry-misprobing.patch
 Patch55: 0055-Add-part-label-documentation-to-mkpart-command.patch
+Patch56: 0056-libparted-Fix-starting-CHS-in-protective-MBR.patch
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: e2fsprogs-devel
@@ -207,6 +208,10 @@ fi
 
 
 %changelog
+* Fri Nov 08 2019 Brian C. Lane <bcl@redhat.com> - 3.1-32
+- libparted: Fix starting CHS in protective MBR
+  Resolves: rhbz#1702778
+
 * Wed Mar 27 2019 Brian C. Lane <bcl@redhat.com> - 3.1-31
 - Backport patches for dasd on virtio
   fdasd: geometry handling updated from upstream s390-tools
