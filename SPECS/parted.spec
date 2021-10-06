@@ -4,7 +4,7 @@
 Summary: The GNU disk partition manipulation program
 Name:    parted
 Version: 3.2
-Release: 38%{?dist}
+Release: 39%{?dist}
 License: GPLv3+
 Group:   Applications/System
 URL:     http://www.gnu.org/software/parted
@@ -111,6 +111,15 @@ Patch0087: 0087-t6100-mdraid-partitions-Use-v0.90-metadata-for-the-t.patch
 Patch0088: 0088-linux.c-Use-sys-sysmacros.h-for-major-minor.patch
 Patch0089: 0089-t6000-dm-Stop-using-private-lvm-root.patch
 Patch0090: 0090-libparted-s390-Re-enabled-virtio-attached-DASD-heuri.patch
+
+# Fix resizepart command
+Patch0091: 0091-libparted-Fix-endian-bug-in-bsd.c.patch
+Patch0092: 0092-Fix-resizepart-iec-unit-end-sector.patch
+Patch0093: 0093-tests-Test-incomplete-resizepart-command.patch
+Patch0094: 0094-Fix-end_input-usage-in-do_resizepart.patch
+Patch0095: 0095-parted-Preserve-resizepart-End-when-prompted-for-bus.patch
+Patch0096: 0096-tests-Add-a-test-for-resizepart-on-a-busy-partition.patch
+Patch0097: 0097-parted-Fix-memory-leaks-in-do_resizepart.patch
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: gcc
@@ -247,6 +256,20 @@ fi
 
 
 %changelog
+* Wed Jul 07 2021 Brian C. Lane <bcl@redhat.com> - 3.2-39
+- tests: Add a test for resizepart on a busy partition (bcl)
+  Related: rhbz#1861804
+- parted: Preserve resizepart End when prompted for busy partition (bcl)
+  Resolves: rhbz#1861804
+- Fix end_input usage in do_resizepart (bcl)
+  Related: rhbz#1861804
+- tests: Test incomplete resizepart command (bcl)
+  Related: rhbz#1861804
+- Fix resizepart iec unit end sector (psusi)
+  Related: rhbz#1861804
+- libparted: Fix endian bug in bsd.c (AWilcox)
+  Resolves: rhbz#1980105
+
 * Thu Sep 26 2019 Brian C. Lane <bcl@redhat.com> - 3.2-38
 - libparted: Re-enabled virtio-attached DASD heuristics on s390
   Resolves: rhbz#1750663
