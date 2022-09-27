@@ -1,7 +1,7 @@
 Summary: The GNU disk partition manipulation program
 Name:    parted
-Version: 3.4
-Release: 6%{?dist}
+Version: 3.5
+Release: 2%{?dist}
 License: GPLv3+
 URL:     http://www.gnu.org/software/parted
 
@@ -10,22 +10,17 @@ Source1: https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz.sig
 Source2: pubkey.phillip.susi
 Source3: pubkey.brian.lane
 
-# Upstream patches since v3.4 release
-Patch0001: 0001-parted-add-fix-to-fix-in-script-mode.patch
-Patch0002: 0002-doc-Document-fix-flag.patch
-Patch0003: 0003-tests-Add-tests-for-fix.patch
-Patch0004: 0004-tests-Fix-test-t1700-probe-fs.patch
-Patch0005: 0005-tests-Fix-t9041-undetected-in-use-16th-partition.patch
-Patch0006: 0006-libparted-Fix-fd-check-in-_flush_cache.patch
-Patch0007: 0007-libparted-Fix-potential-memory-leak-in-sdmmc_get_pro.patch
-Patch0008: 0008-fs-Fix-copy-paste-error-in-HFS-journal-code.patch
-Patch0009: 0009-parted-Fix-end_input-leak-in-do_mkpart.patch
-Patch0010: 0010-parted-Free-tmp-usage-inside-do_print.patch
-Patch0011: 0011-parted-Fix-memory-leaks-in-do_resizepart.patch
-Patch0012: 0012-libparted-Fix-warning-about-buffer-size-in-Atari-lab.patch
-Patch0013: 0013-libparted-Fix-potential-memory-leak-in-gpt_write.patch
-Patch0014: 0014-tests-t0400-Work-around-a-mkswap-bug-by-using-dev-ze.patch
-Patch0015: 0015-tests-t9050-Use-dev-zero-for-temporary-file-and-mksw.patch
+# Upstream patches since v3.5 release
+Patch0001: 0001-maint-post-release-administrivia.patch
+Patch0002: 0002-parted-add-type-command.patch
+Patch0003: 0003-libparted-add-swap-flag-for-DASD-label.patch
+Patch0004: 0004-parted-Reset-the-filesystem-type-when-changing-the-i.patch
+Patch0005: 0005-tests-t3200-type-change-now-passes.patch
+Patch0006: 0006-libparted-Fix-handling-of-gpt-partition-types.patch
+Patch0007: 0007-tests-Add-a-libparted-test-for-ped_partition_set_sys.patch
+Patch0008: 0008-libparted-Fix-handling-of-msdos-partition-types.patch
+Patch0009: 0009-tests-Add-a-libparted-test-for-ped_partition_set_sys.patch
+
 
 BuildRequires: gcc
 BuildRequires: e2fsprogs-devel
@@ -38,7 +33,9 @@ BuildRequires: libuuid-devel
 BuildRequires: libblkid-devel >= 2.17
 BuildRequires: gnupg2
 BuildRequires: git
-BuildRequires: autoconf automake
+BuildRequires: autoconf
+BuildRequires: automake
+BuildRequires: libtool
 BuildRequires: e2fsprogs
 BuildRequires: xfsprogs
 BuildRequires: dosfstools
@@ -47,6 +44,7 @@ BuildRequires: bc
 Buildrequires: python3
 BuildRequires: gperf
 BuildRequires: make
+BuildRequires: check-devel
 
 # bundled gnulib library exception, as per packaging guidelines
 # https://fedoraproject.org/wiki/Packaging:No_Bundled_Libraries
@@ -78,8 +76,9 @@ gpg2 --verify %{SOURCE1} %{SOURCE0}
 iconv -f ISO-8859-1 -t UTF8 AUTHORS > tmp; touch -r AUTHORS tmp; mv tmp AUTHORS
 
 %build
-autoreconf
-autoconf
+# RHEL has 2.69 which works fine with the macros parted uses
+sed -i s/2.71/2.69/ configure.ac
+autoreconf -fiv
 CFLAGS="$RPM_OPT_FLAGS -Wno-unused-but-set-variable"; export CFLAGS
 %configure --disable-static --disable-gcc-warnings
 # Don't use rpath!
@@ -114,9 +113,9 @@ make check
 %{_mandir}/man8/parted.8.gz
 %{_mandir}/man8/partprobe.8.gz
 %{_libdir}/libparted.so.2
-%{_libdir}/libparted.so.2.0.3
+%{_libdir}/libparted.so.2.0.4
 %{_libdir}/libparted-fs-resize.so.0
-%{_libdir}/libparted-fs-resize.so.0.0.3
+%{_libdir}/libparted-fs-resize.so.0.0.4
 %{_infodir}/parted.info.*
 
 %files devel
@@ -129,6 +128,17 @@ make check
 
 
 %changelog
+* Tue Aug 09 2022 Brian C. Lane <bcl@redhat.com> - 3.5-2
+- Fix ped_partition_set_system handling of existing flags
+  Resolves: rhbz#2116505
+
+* Fri May 27 2022 Brian C. Lane <bcl@redhat.com> - 3.5-1
+- Rebase to upstream release 3.5
+- Drop patches included in new upstream tar
+- Add upstream patches for new type command
+- Add upstream patch for swap flag on DASD
+  Resolves: rhbz#1999333
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 3.4-6
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
